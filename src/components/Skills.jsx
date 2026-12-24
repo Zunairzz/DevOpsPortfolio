@@ -1,71 +1,37 @@
+const SKILLS = [
+    { icon: "fa-code", title: "Languages", items: ["Java", "TypeScript", "JavaScript", "Kotlin", "SQL", "PHP"] },
+    { icon: "fa-server", title: "Backend", items: ["Spring Boot", "Quarkus", "Node.js", "REST APIs", "Microservices", "JavaFX"] },
+    { icon: "fa-laptop-code", title: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Vite", "MUI"] },
+    { icon: "fa-mobile-screen", title: "Mobile", items: ["Android", "Jetpack Compose", "Media3", "OCR / PDF"] },
+    { icon: "fa-database", title: "Databases", items: ["PostgreSQL", "Supabase", "Prisma", "MySQL", "Oracle", "MongoDB", "Redis"] },
+    { icon: "fa-exchange-alt", title: "Messaging", items: ["Kafka", "RabbitMQ", "ActiveMQ", "MQTT"] },
+    { icon: "fa-cloud", title: "DevOps & Cloud", items: ["Docker", "AWS", "Vercel", "Cloudflare", "CI/CD", "Git"] },
+    { icon: "fa-robot", title: "AI Tooling", items: ["Claude Code", "AI agents", "Prompt tooling", "Automation"] },
+];
+
+import { SectionHeader, TiltCard } from "./Motion";
+import SkillSphere from "./SkillSphere";
+
+const ALL_TAGS = SKILLS.flatMap((s) => s.items);
+
 const Skills = () => {
     return (
         <section id="skills" className="section">
             <div className="container">
-                <h2 className="section-title">Technical Skills</h2>
+                <SectionHeader index={4} label="Skills" title="The tools I build with" subtitle="From JVM backends and message brokers to React frontends and native Android." />
+                <SkillSphere tags={ALL_TAGS} />
+                <p className="sphere-hint"><i className="fas fa-hand-pointer"></i> Drag the globe to spin it</p>
                 <div className="skills-grid">
-                    <div className="skill-category">
-                        <h3>
-                            <i className="fas fa-code"></i> Languages
-                        </h3>
-                        <ul className="skill-list">
-                            <li>Java</li>
-                            <li>JavaScript</li>
-                            <li>SQL</li>
-                            <li>PHP</li>
-                            <li>C++</li>
-                        </ul>
-                    </div>
-
-                    <div className="skill-category">
-                        <h3>
-                            <i className="fas fa-layer-group"></i> Frameworks
-                        </h3>
-                        <ul className="skill-list">
-                            <li>Spring Boot</li>
-                            <li>Node.js</li>
-                            <li>React.js</li>
-                            <li>JSF</li>
-                            <li>JavaFX</li>
-                        </ul>
-                    </div>
-
-                    <div className="skill-category">
-                        <h3>
-                            <i className="fas fa-database"></i> Databases
-                        </h3>
-                        <ul className="skill-list">
-                            <li>Oracle</li>
-                            <li>MySQL</li>
-                            <li>MongoDB</li>
-                            <li>Redis</li>
-                        </ul>
-                    </div>
-
-                    <div className="skill-category">
-                        <h3>
-                            <i className="fas fa-cloud"></i> DevOps & Tools
-                        </h3>
-                        <ul className="skill-list">
-                            <li>AWS</li>
-                            <li>Docker</li>
-                            <li>Git</li>
-                            <li>CI/CD</li>
-                            <li>Postman</li>
-                        </ul>
-                    </div>
-
-                    <div className="skill-category">
-                        <h3>
-                            <i className="fas fa-exchange-alt"></i> Messaging Systems
-                        </h3>
-                        <ul className="skill-list">
-                            <li>Kafka</li>
-                            <li>RabbitMQ</li>
-                            <li>ActiveMQ</li>
-                            <li>MQTT</li>
-                        </ul>
-                    </div>
+                    {SKILLS.map((s, i) => (
+                        <TiltCard className="skill-category" key={s.title} index={i}>
+                            <h3>
+                                <i className={`fas ${s.icon}`}></i> {s.title}
+                            </h3>
+                            <ul className="skill-chips">
+                                {s.items.map((i) => <li key={i}>{i}</li>)}
+                            </ul>
+                        </TiltCard>
+                    ))}
                 </div>
             </div>
         </section>

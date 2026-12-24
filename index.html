@@ -2,18 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Full Stack Engineer | Software Developer Portfolio</title>
-    <meta name="description" content="Portfolio of a DevOps Engineer and Software Developer specializing in building scalable, reliable, and automated systems."/>
+    <title>M. Zunair Sarwar | Full Stack Developer</title>
+    <meta name="description" content="M. Zunair Sarwar, Full Stack Developer: Spring Boot and Node.js backends, React and Next.js web apps, Android apps and AI tools. Projects, live demos and source code."/>
+    <meta property="og:title" content="M. Zunair Sarwar | Full Stack Developer"/>
+    <meta property="og:description" content="Backends, web apps, Android apps and AI tools. Projects, live demos and source code."/>
+    <meta property="og:type" content="website"/>
+    <!-- Absolute URLs: change these if the domain changes -->
+    <link rel="canonical" href="https://dev-portfolio-chi-sooty.vercel.app/"/>
+    <meta property="og:url" content="https://dev-portfolio-chi-sooty.vercel.app/"/>
+    <meta property="og:image" content="https://dev-portfolio-chi-sooty.vercel.app/og-image.jpg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="M. Zunair Sarwar, Full Stack Developer. I build software that scales."/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)"/>
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)"/>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <!-- Fonts live in src/assets/fonts, so nothing waits on another server -->
+    <link rel="preload" href="/src/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/src/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin/>
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a flash.
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

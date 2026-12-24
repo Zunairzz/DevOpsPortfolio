@@ -1,16 +1,22 @@
-# React + Vite
+# M. Zunair Sarwar · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio: skills, services, featured projects and a live list of all public GitHub repos.
 
-Currently, two official plugins are available:
+**Stack:** React 19 + Vite, three.js for the 3D scene (`src/three`), plain CSS with light and dark themes, Font Awesome icons as CSS masks (`src/icons.css`). The contact form opens a filled-in Gmail draft.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Edit the projects
 
-## Expanding the ESLint configuration
+All project cards live in `src/data/projects.js`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `PROJECTS`: featured and other projects (title, category, description, tech, `live` URL, `repo` name, `private`).
+- `CATEGORIES`: the filter tabs.
+- `HIDDEN_REPOS`: repos to leave out of the live "All Repositories" section.
+
+The "All Repositories" section reads `https://api.github.com/users/Zunairzz/repos` in the browser, so new public repos show up without a redeploy.

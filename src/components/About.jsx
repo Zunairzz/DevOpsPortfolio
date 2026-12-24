@@ -1,85 +1,66 @@
+import { CountUp, Parallax, Reveal, SectionHeader } from "./Motion";
+import { EMAIL_LINK } from "../data/contact";
 
+const STATS = [
+    { to: 3, suffix: "+", label: "Years experience" },
+    { to: 15, suffix: "+", label: "Projects completed" },
+    { to: 5, suffix: "+", label: "Happy clients" },
+];
 
 const About = () => {
     return (
         <section id="about" className="section about-section">
-            <div className="ab-container">
-                <div className="about-wrapper">
-                    {/* Left: Content */}
-                    <div className="about-content">
-                        <div className="section-header-left">
-                            <h2 className="section-title-left">About Me</h2>
-                            <div className="title-bar"></div>
-                        </div>
+            <div className="container about-wrapper">
+                <div className="about-content">
+                    <SectionHeader index={1} label="About" title="Backend at heart, full stack by trade." align="left" />
+                    <Reveal as="p" className="about-text-lg">
+                        I'm a <span className="highlight">Full Stack Developer</span> focused on backend engineering
+                        and system architecture. I build scalable, secure and reliable applications.
+                    </Reveal>
+                    <Reveal as="p" className="about-text" delay={0.08}>
+                        I've built enterprise diagnostic systems, e-commerce platforms and financial reporting tools.
+                        I enjoy clean APIs and event-driven architecture, with performance, security and
+                        maintainability built in from day one.
+                    </Reveal>
 
-                        <p className="about-text-lg">
-                            I am a <span className="highlight">Full Stack Developer</span> with a strong focus on backend engineering
-                            and system architecture. I build scalable, secure, and reliable web applications.
-                        </p>
+                    <Reveal className="about-stats" delay={0.12}>
+                        {STATS.map((s) => (
+                            <div className="stat-item" key={s.label}>
+                                <span className="stat-number"><CountUp to={s.to} suffix={s.suffix} /></span>
+                                <span className="stat-label">{s.label}</span>
+                            </div>
+                        ))}
+                    </Reveal>
 
-                        <p className="about-text">
-                            My experience includes building enterprise-level diagnostic systems, e-commerce platforms, and
-                            financial reporting tools. I enjoy working on scalable systems, clean APIs, and event-driven
-                            architectures while ensuring performance, security, and maintainability.
-                        </p>
-
-                        <div className="about-stats">
-                            <div className="stat-item">
-                                <span className="stat-number">3+</span>
-                                <span className="stat-label">Years Experience</span>
-                            </div>
-                            <div className="stat-item">
-                                <span className="stat-number">15+</span>
-                                <span className="stat-label">Projects Completed</span>
-                            </div>
-                            <div className="stat-item">
-                                <span className="stat-number">5+</span>
-                                <span className="stat-label">Happy Clients</span>
-                            </div>
-                        </div>
-
-                        <div className="about-cta">
-                            <a href="#contact" className="btn btn-primary">Let's Talk</a>
-                            <a href="#projects" className="btn btn-outline">View Projects</a>
-                        </div>
-                    </div>
-
-                    {/* Right: Terminal Visual */}
-                    <div className="about-visual">
-                        <div className="terminal-window">
-                            <div className="terminal-header">
-                                <div className="terminal-dot red"></div>
-                                <div className="terminal-dot yellow"></div>
-                                <div className="terminal-dot green"></div>
-                                <span className="terminal-title">developer@portfolio:~/about</span>
-                            </div>
-                            <div className="terminal-body">
-                                <div className="code-line">
-                                    <span className="prompt">$</span> <span className="cmd">cat</span> <span className="arg">skills.json</span>
-                                </div>
-                                <div className="code-block">
-                                    <span className="bracket">{`{`}</span>
-                                    <div className="indent">
-                                        <span className="key">"role"</span>: <span className="string">"Full Stack Engineer"</span>,<br />
-                                        <span className="key">"focus"</span>: <span className="string">"Scalability & Performance"</span>,<br />
-                                        <span className="key">"stack"</span>: <span className="bracket">[</span>
-                                        <div className="indent-2">
-                                            <span className="string">"React"</span>, <span className="string">"Node.js"</span>,<br />
-                                            <span className="string">"Docker"</span>, <span className="string">"AWS"</span>
-                                        </div>
-                                        <span className="bracket">]</span>,<br />
-                                        <span className="key">"passion"</span>: <span className="string">"Building cool stuff"</span>
-                                    </div>
-                                    <span className="bracket">{`}`}</span>
-                                </div>
-                                <div className="code-line typing">
-                                    <span className="prompt">$</span> <span className="cursor">_</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="visual-bg"></div>
-                    </div>
+                    <Reveal className="about-cta" delay={0.16}>
+                        <a {...EMAIL_LINK} className="btn btn-primary">Let's talk <i className="far fa-envelope"></i></a>
+                        <a href="#projects" className="btn btn-ghost">See projects</a>
+                    </Reveal>
                 </div>
+
+                <Parallax className="about-visual" speed={36}>
+                    <div className="terminal-window">
+                        <div className="terminal-header">
+                            <span className="terminal-dot red"></span>
+                            <span className="terminal-dot yellow"></span>
+                            <span className="terminal-dot green"></span>
+                            <span className="terminal-title">~/zunair · about.json</span>
+                        </div>
+                        <pre className="terminal-body"><code>
+<span className="prompt">$</span> <span className="cmd">cat</span> about.json{"\n"}
+{"{"}{"\n"}
+{"  "}<span className="key">"role"</span>: <span className="string">"Full Stack Developer"</span>,{"\n"}
+{"  "}<span className="key">"focus"</span>: <span className="string">"Scalable backends"</span>,{"\n"}
+{"  "}<span className="key">"stack"</span>: [{"\n"}
+{"    "}<span className="string">"Java"</span>, <span className="string">"Spring Boot"</span>, <span className="string">"Kafka"</span>,{"\n"}
+{"    "}<span className="string">"React"</span>, <span className="string">"Next.js"</span>, <span className="string">"Kotlin"</span>{"\n"}
+{"  "}],{"\n"}
+{"  "}<span className="key">"open_to"</span>: <span className="string">"freelance + full-time"</span>{"\n"}
+{"}"}{"\n"}
+<span className="prompt">$</span> <span className="cursor" />
+                        </code></pre>
+                    </div>
+                </Parallax>
             </div>
         </section>
     );

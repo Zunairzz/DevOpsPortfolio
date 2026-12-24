@@ -1,101 +1,97 @@
-import { useState, useEffect } from "react";
-import { useTheme } from "../context/ThemeContext";
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "../context/theme";
+import { EMAIL_LINK } from "../data/contact";
+
+const LINKS = [
+  { id: "about", label: "About" },
+  { id: "impact", label: "Impact" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "process", label: "Process" },
+];
+const MENU_LINKS = [...LINKS, { id: "contact", label: "Contact" }];
+const SPY_IDS = MENU_LINKS.map((l) => l.id);
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const menuButton = useRef(null);
   const { theme, toggleTheme } = useTheme();
 
+  // Highlight the last linked section whose top has passed the middle of the
+  // screen. Read from the scroll position, so it is right in both directions
+  // and after a jump.
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const line = window.innerHeight * 0.45;
+      const passed = SPY_IDS.filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= line);
+      setActive(passed.at(-1) ?? "");
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
+  const close = () => setIsOpen(false);
 
   return (
-    <nav
-      className={`navbar ${scrolled ? "scrolled" : ""}`}
-      style={
-        scrolled
-          ? {
-            boxShadow: "0 2px 10px rgba(0, 0, 0, 0.3)",
-            background: theme === 'dark' ? "rgba(13, 17, 23, 0.95)" : "rgba(255, 255, 255, 0.95)",
-          }
-          : {
-            boxShadow: "none",
-            background: theme === 'dark' ? "rgba(22, 27, 34, 0.7)" : "rgba(255, 255, 255, 0.7)"
-          }
-      }
-    >
-      <div className="container">
-        <a href="#" className="logo" onClick={closeMenu}>
+    <nav className={`navbar ${scrolled ? "scrolled" : ""} ${isOpen ? "menu-open" : ""}`}>
+      <div className="container nav-inner">
+        <a href="#hero" className="logo" onClick={close}>
+          <span className="logo-mark" aria-hidden="true">ZS</span>
           <span className="logo-main">Zunair</span>
-          <span className="logo-tag">DEV</span>
         </a>
-        <ul className={`nav-links ${isOpen ? "active" : ""}`}>
-          <li>
-            <a href="#about" onClick={closeMenu}>
-              About
-            </a>
-          </li>
-          <li>
-            <a href="#skills" onClick={closeMenu}>
-              Skills
-            </a>
-          </li>
-          <li>
-            <a href="#services" onClick={closeMenu}>
-              Services
-            </a>
-          </li>
-          <li>
-            <a href="#projects" onClick={closeMenu}>
-              Projects
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className="btn btn-primary nav-cta" onClick={closeMenu}>
-              Contact Me
-            </a>
-          </li>
-          <li>
-            <button
-              onClick={toggleTheme}
-              className="theme-toggle-btn"
-              aria-label="Toggle theme"
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-secondary)',
-                fontSize: '1.2rem',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                padding: '0.5rem'
-              }}
-            >
-              <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
-            </button>
-          </li>
+
+        <ul className="nav-links">
+          {LINKS.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} onClick={close} className={active === l.id ? "active" : ""} aria-current={active === l.id ? "location" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))}
         </ul>
-        <div className="hamburger" onClick={toggleMenu}>
-          <i className={`fas ${isOpen ? "fa-times" : "fa-bars"}`}></i>
+
+        <div className="nav-actions">
+          <button onClick={toggleTheme} className="icon-btn" aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+            <i className={`fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`}></i>
+          </button>
+          <a {...EMAIL_LINK} className="btn btn-primary btn-sm nav-cta" onClick={close}>
+            Let's talk
+          </a>
+          <button ref={menuButton} className="icon-btn hamburger" onClick={() => setIsOpen((o) => !o)} aria-label="Menu" aria-expanded={isOpen}>
+            <i className={`fas ${isOpen ? "fa-xmark" : "fa-bars"}`}></i>
+          </button>
         </div>
+      </div>
+
+      <div className="mobile-menu" aria-hidden={!isOpen}>
+        {MENU_LINKS.map((l, i) => (
+          <a key={l.id} href={`#${l.id}`} onClick={close} className={active === l.id ? "active" : ""} aria-current={active === l.id ? "location" : undefined} style={{ transitionDelay: isOpen ? `${80 + i * 40}ms` : "0ms" }}>
+            {l.label}
+          </a>
+        ))}
+        <a {...EMAIL_LINK} onClick={close} className="btn btn-primary" style={{ transitionDelay: isOpen ? "340ms" : "0ms" }}>
+          Let's talk
+        </a>
       </div>
     </nav>
   );
