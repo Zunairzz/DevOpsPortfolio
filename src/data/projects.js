@@ -25,7 +25,7 @@ export const PROJECTS = [
     description:
       "SaaS dashboard for small businesses: inventory, point-of-sale, profit margins and live stock levels, with multi-user login.",
     tech: ["Next.js", "TypeScript", "Prisma", "Supabase", "NextAuth", "Recharts"],
-    live: "https://smart-inventory-system-pi.vercel.app",
+    live: "https://smart-inventory-system-qma3.vercel.app",
     repo: "smart_inventory_system",
     private: true,
   },
@@ -206,7 +206,6 @@ export const PROJECTS = [
     icon: "fa-server",
     description: "Node.js REST API deployed as serverless functions on Vercel.",
     tech: ["Node.js", "Express", "Vercel"],
-    live: "https://code-with-zunair-backend.vercel.app",
     repo: "code-with-zunair-backend",
   },
   {
